@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#07150f">
 <title>Football Challenge Arena | Play Football Games</title>
 <meta name="description" content="Play free football games, daily challenges and quizzes. Guess players, test your football IQ and challenge your friends.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07150f;--panel:#10291e;--panel2:#153728;--lime:#c6ff4d;
@@ -16,7 +19,7 @@ html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;background:
  radial-gradient(ellipse at 50% -15%,rgba(35,180,105,.19),transparent 52%),
  linear-gradient(180deg,#071a12 0%,var(--bg) 65%);color:var(--white);
- font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+ font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 button{font:inherit}
 .topbar{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-weight:950;letter-spacing:1.5px;font-size:13px;color:var(--lime);display:flex;align-items:center;gap:8px}
@@ -61,14 +64,20 @@ main{max-width:1120px;margin:auto;padding:10px 22px 55px}
 .daily p{margin:0;color:var(--muted);font-size:11px}
 #game{display:none;max-width:760px;margin:24px auto 0;padding:clamp(18px,4vw,30px);border-radius:21px;border:1px solid rgba(198,255,77,.27);background:linear-gradient(145deg,#153a29,#0b2117);box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-#gameTitle{font-size:19px;font-weight:950}
-#progress{font-size:11px;font-weight:900;color:var(--lime);background:rgba(198,255,77,.1);border:1px solid rgba(198,255,77,.2);padding:7px 10px;border-radius:30px}
+#gameTitle{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:800;letter-spacing:.3px}
+#progress{font-size:12px;font-weight:900;color:var(--lime);background:rgba(198,255,77,.1);border:1px solid rgba(198,255,77,.2);padding:7px 10px;border-radius:30px}
 .progress-track{height:6px;background:rgba(255,255,255,.09);border-radius:10px;overflow:hidden;margin-bottom:18px}
 #progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:10px;transition:width .3s}
-#question{font-size:clamp(19px,3.8vw,26px);font-weight:850;line-height:1.35;margin:12px 0 17px}
-.visual-clue{display:none;text-align:center;font-size:55px;padding:13px;margin:6px 0 12px;border-radius:15px;background:rgba(255,255,255,.045)}
+#question{font-family:"Inter",sans-serif;font-size:clamp(21px,3.5vw,29px);font-weight:800;line-height:1.5;letter-spacing:-.45px;margin:15px 0 20px;color:#fff}
+
+.visual-clue{display:none;position:relative;overflow:hidden;text-align:center;padding:0;margin:8px 0 19px;border-radius:18px;background:linear-gradient(120deg,#174a35,#102d25);border:1px solid rgba(198,255,77,.18);min-height:180px}
+.visual-clue svg{display:block;width:100%;height:auto;max-height:230px}
+.question-label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);font-weight:900;margin-bottom:7px}
+#question{max-width:650px}
+@media(max-width:520px){.visual-clue{min-height:140px}.visual-clue svg{max-height:180px}#answers button{font-size:14px;min-height:53px}}
+
 #answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#answers button{min-height:48px;text-align:left;padding:12px 14px;margin:0;border:1px solid var(--line);border-radius:11px;background:#1b4833;color:#f4fff7;font-size:13px;font-weight:800;cursor:pointer;box-shadow:none}
+#answers button{min-height:56px;text-align:left;padding:14px 16px;margin:0;border:1px solid rgba(211,255,225,.2);border-radius:12px;background:#1b4833;color:#f4fff7;font-family:"Inter",sans-serif;font-size:15px;line-height:1.4;font-weight:750;cursor:pointer;box-shadow:none}
 #answers button:hover:not(:disabled){border-color:var(--lime);background:#255a3d}
 #answers button:disabled{opacity:.72;cursor:default}
 #feedback{min-height:25px;margin:15px 0 5px;color:var(--lime);font-weight:900;font-size:13px}
@@ -187,11 +196,59 @@ function start(type){
  $("gameTitle").textContent=type==="player"?"🕵️ Guess The Player":type==="club"?"🏟️ Guess The Club":type==="daily"?"📅 Daily Challenge":"🧠 Football IQ Quiz";
  showQuestion();$("game").scrollIntoView({behavior:"smooth",block:"start"});
 }
+
+function makeScene(kind, emoji){
+ const safe = (emoji||"⚽").replace(/[<>&"]/g,"");
+ const common = `<defs>
+  <linearGradient id="pitch" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1c7049"/><stop offset="1" stop-color="#0b3025"/></linearGradient>
+  <linearGradient id="shine" x1="0" x2="1"><stop stop-color="#d4ff66"/><stop offset="1" stop-color="#42df98"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
+ </defs>`;
+ if(kind==="player"){
+  return `<svg viewBox="0 0 760 230" role="img" aria-label="Illustration of a mystery football player in a stadium">${common}
+  <rect width="760" height="230" fill="#102e2a"/><circle cx="575" cy="110" r="100" fill="#a8ff55" opacity=".09" filter="url(#glow)"/>
+  <path d="M0 150 Q180 90 360 145 T760 125 V230 H0Z" fill="url(#pitch)"/>
+  <path d="M0 190 Q180 130 360 185 T760 165" fill="none" stroke="#baff69" stroke-opacity=".35" stroke-width="2"/>
+  <g opacity=".3" stroke="#eaffee" fill="none"><path d="M40 70 H720 M40 85 H720 M40 100 H720" stroke-width="2"/><path d="M100 0 V120 M220 0 V120 M340 0 V120 M460 0 V120 M580 0 V120 M700 0 V120"/></g>
+  <circle cx="380" cy="63" r="25" fill="#f0bd91"/><path d="M354 61 Q355 30 383 34 Q407 34 407 62 L397 53 366 54Z" fill="#17251f"/>
+  <path d="M340 96 Q380 78 420 96 L444 177 Q382 196 316 177Z" fill="url(#shine)" stroke="#eaffc5" stroke-width="3"/>
+  <path d="M353 174 L345 218 M407 174 L417 218" stroke="#f0bd91" stroke-width="17" stroke-linecap="round"/>
+  <path d="M345 218 L326 222 M417 218 L438 222" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+  <text x="380" y="146" text-anchor="middle" font-size="42" font-weight="900" fill="#123321">?</text>
+  <circle cx="525" cy="185" r="20" fill="#f8fff4"/><path d="M516 176 l9 -5 9 6 -2 11 -10 4 -8 -7Z" fill="#18382a"/>
+  <text x="62" y="55" fill="#d7ff91" font-size="16" font-weight="900" letter-spacing="4">MYSTERY STAR</text><text x="62" y="80" fill="#fff" font-size="13">Can you identify the player?</text></svg>`;
+ }
+ if(kind==="club"){
+  return `<svg viewBox="0 0 760 230" role="img" aria-label="Illustration of a mystery football club stadium">${common}
+  <rect width="760" height="230" fill="#102c43"/><circle cx="565" cy="85" r="100" fill="#60c6ff" opacity=".13" filter="url(#glow)"/>
+  <path d="M0 112 Q170 20 380 90 Q590 15 760 105 V230 H0Z" fill="#193e5a"/>
+  <path d="M60 120 L120 62 H640 L700 120 V230 H60Z" fill="#102c38" stroke="#69c7ff" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M90 130 H670 V230 H90Z" fill="url(#pitch)"/><path d="M380 130 V230 M90 180 H670" stroke="#d8ffe3" stroke-opacity=".5" stroke-width="2" fill="none"/>
+  <path d="M300 50 L380 28 L460 50 L450 133 Q380 177 310 133Z" fill="url(#shine)" stroke="#f3ffd8" stroke-width="5"/>
+  <text x="380" y="103" text-anchor="middle" font-size="56" font-weight="900" fill="#143625">?</text>
+  <text x="62" y="42" fill="#a9e2ff" font-size="16" font-weight="900" letter-spacing="4">BADGE DETECTIVE</text><text x="62" y="64" fill="#fff" font-size="13">Which club is hiding here?</text></svg>`;
+ }
+ if(kind==="battle"){
+  return `<svg viewBox="0 0 760 230" role="img" aria-label="Two football legends facing off in a stadium">${common}
+  <rect width="760" height="230" fill="#241c3c"/><path d="M0 160 Q180 85 380 150 Q580 85 760 160 V230 H0Z" fill="#183c2d"/>
+  <circle cx="190" cy="95" r="74" fill="#39e18b" opacity=".13"/><circle cx="570" cy="95" r="74" fill="#ffc56b" opacity=".13"/>
+  <g><circle cx="190" cy="62" r="27" fill="#bd8765"/><path d="M160 62 Q160 25 192 31 Q220 33 218 65 L205 50 174 52Z" fill="#26332b"/><path d="M140 100 Q190 78 240 100 L258 190 H122Z" fill="#46a9f5"/><text x="190" y="154" text-anchor="middle" font-size="35" font-weight="900" fill="white">10</text></g>
+  <g><circle cx="570" cy="62" r="27" fill="#d49a73"/><path d="M542 54 Q555 25 586 37 L598 60 584 51 552 54Z" fill="#26332b"/><path d="M520 100 Q570 78 620 100 L638 190 H502Z" fill="#e9e9e9"/><text x="570" y="154" text-anchor="middle" font-size="35" font-weight="900" fill="#183328">7</text></g>
+  <text x="380" y="115" text-anchor="middle" font-size="36" font-weight="1000" fill="#d7ff7a">VS</text><text x="62" y="36" fill="#d7ff91" font-size="16" font-weight="900" letter-spacing="4">THE GOAT DEBATE</text></svg>`;
+ }
+ return `<svg viewBox="0 0 760 230" role="img" aria-label="Football quiz illustration with a pitch and trophy">${common}
+ <rect width="760" height="230" fill="#29361d"/><circle cx="565" cy="80" r="105" fill="#d5ff62" opacity=".12" filter="url(#glow)"/>
+ <path d="M0 150 Q200 90 380 150 T760 140 V230 H0Z" fill="url(#pitch)"/>
+ <path d="M80 160 H680 V230 H80Z" stroke="#eaffdf" stroke-opacity=".4" stroke-width="2" fill="none"/><path d="M380 160 V230 M80 195 H680" stroke="#eaffdf" stroke-opacity=".4" stroke-width="2"/>
+ <path d="M330 60 H430 L417 118 Q380 148 343 118Z" fill="url(#shine)" stroke="#fff4c8" stroke-width="4"/><path d="M330 73 Q280 55 300 105 Q315 125 347 112 M430 73 Q480 55 460 105 Q445 125 413 112" fill="none" stroke="#e9ffb6" stroke-width="12"/><path d="M380 126 V160 M348 164 H412" stroke="#f3ffd2" stroke-width="10" stroke-linecap="round"/>
+ <text x="380" y="102" text-anchor="middle" font-size="26" font-weight="900" fill="#163522">IQ</text><text x="62" y="42" fill="#e5ff9a" font-size="16" font-weight="900" letter-spacing="4">FOOTBALL BRAIN TEST</text><text x="62" y="64" fill="#fff" font-size="13">Think fast. Pick the right answer.</text></svg>`;
+}
+
 function showQuestion(){
  answered=false;const q=questions[index];
  $("progress").textContent=`Question ${index+1} / ${questions.length}`;$("progressFill").style.width=(index/questions.length*100)+"%";
- $("visualClue").style.display="block";$("visualClue").textContent=q[3]||"⚽";
- $("question").textContent=q[0];
+ $("visualClue").style.display="block";$("visualClue").innerHTML=makeScene(mode==="player"?"player":mode==="club"?"club":"quiz",q[3]);
+ $("question").innerHTML=`<span class="question-label">YOUR QUESTION</span>${q[0]}`;
  $("answers").innerHTML=q[2].map(a=>`<button onclick="answer(this)">${a}</button>`).join("");
  $("feedback").textContent="";$("score").textContent=`⭐ Your score: ${points} points`;
 }
@@ -214,14 +271,14 @@ function finish(){
 }
 function showBattle(){
  $("gameTitle").textContent="🐐 The GOAT Debate";$("progress").textContent="MAKE YOUR PICK";$("progressFill").style.width="100%";
- $("visualClue").style.display="block";$("visualClue").textContent="🐐  ⚔️  🐐";
- $("question").textContent="One question. Two legends. Who is your favourite?";
+ $("visualClue").style.display="block";$("visualClue").innerHTML=makeScene("battle","");
+ $("question").innerHTML=`<span class="question-label">MAKE YOUR PICK</span>One question. Two legends. Who is your favourite?`;
 $("answers").innerHTML=`<button onclick="vote('Lionel Messi')">🇦🇷 Lionel Messi</button><button onclick="vote('Cristiano Ronaldo')">🇵🇹 Cristiano Ronaldo</button>`;
  $("feedback").textContent="";$("score").textContent="There is no wrong pick — it is your choice!";
 }
 function vote(choice){
  const key="fcaVote";localStorage.setItem(key,choice);
- $("visualClue").textContent="🙌";$("question").innerHTML=`You picked <span style="color:#c6ff4d">${choice}</span>!`;
+ $("visualClue").innerHTML=makeScene("battle","");$("question").innerHTML=`You picked <span style="color:#c6ff4d">${choice}</span>!`;
  $("answers").innerHTML='<button class="primary-btn" onclick="shareVote()">SHARE MY PICK ↗</button><button class="secondary-btn" onclick="back()">CHOOSE ANOTHER GAME</button>';
  $("feedback").textContent="Fan debate unlocked. Ask a friend who they choose!";
  $("score").textContent="Your pick is saved on this device.";
