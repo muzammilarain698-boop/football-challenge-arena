@@ -3,294 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07150f">
-<title>Football Challenge Arena | Play Football Games</title>
-<meta name="description" content="Play free football games, daily challenges and quizzes. Guess players, test your football IQ and challenge your friends.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Play free football quizzes and challenges. Test your football knowledge, beat your best score and challenge friends.">
+<title>Football Challenge Arena | Play. Compete. Prove It.</title>
 <style>
-:root{
-  --bg:#07150f;--panel:#10291e;--panel2:#153728;--lime:#c6ff4d;
-  --green:#39e18b;--white:#f5fff8;--muted:#a8c5b4;--line:rgba(211,255,225,.13);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:
- radial-gradient(ellipse at 50% -15%,rgba(35,180,105,.19),transparent 52%),
- linear-gradient(180deg,#071a12 0%,var(--bg) 65%);color:var(--white);
- font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-button{font:inherit}
-.topbar{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:950;letter-spacing:1.5px;font-size:13px;color:var(--lime);display:flex;align-items:center;gap:8px}
-.brand-ball{font-size:20px}
-.top-stats{display:flex;gap:8px;align-items:center}
-.stat-pill{font-size:12px;font-weight:850;color:#eafff0;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:30px;padding:8px 12px}
-.hero{max-width:1120px;margin:0 auto;padding:15px 22px 22px;text-align:center}
-.hero-kicker{font-size:10px;letter-spacing:3px;font-weight:950;color:var(--lime)}
-.hero h1{font-size:clamp(25px,4vw,42px);line-height:1.04;letter-spacing:-1.5px;margin:9px 0 7px}
-.hero h1 span{color:var(--lime)}
-.hero p{margin:0 auto;color:var(--muted);font-size:13px;line-height:1.5;max-width:490px}
-.hero-tags{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:13px}
-.hero-tags span{font-size:10px;font-weight:850;color:#e6ffed;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:6px 10px;border-radius:30px}
-main{max-width:1120px;margin:auto;padding:10px 22px 55px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:4px 0 15px}
-.section-head h2{font-size:23px;margin:3px 0 0;letter-spacing:-.5px}
-.eyebrow{font-size:10px;letter-spacing:2px;font-weight:950;color:var(--lime)}
-.section-note{font-size:11px;color:var(--muted)}
-.games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.game-card{position:relative;overflow:hidden;min-height:275px;border-radius:19px;background:linear-gradient(155deg,#173b2a,#0c2118 80%);border:1px solid var(--line);box-shadow:0 12px 28px rgba(0,0,0,.2);transition:.2s}
-.game-card:hover{transform:translateY(-5px);border-color:rgba(198,255,77,.5);box-shadow:0 18px 35px rgba(0,0,0,.28)}
-.art{height:137px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 65%,rgba(198,255,77,.2),transparent 48%),linear-gradient(135deg,#1a563a,#0c2b1e)}
-.art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(230,255,238,.15);border-radius:50%;left:50%;top:65%;transform:translate(-50%,-50%);box-shadow:0 0 0 23px rgba(255,255,255,.025),0 0 0 48px rgba(255,255,255,.02)}
-.art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(110deg,transparent 0 32px,rgba(255,255,255,.025) 33px 34px)}
-.art-icon{position:relative;z-index:1;font-size:64px;filter:drop-shadow(0 9px 9px rgba(0,0,0,.35));transform:translateY(-2px)}
-.art-label{position:absolute;z-index:2;top:10px;left:11px;border-radius:30px;padding:5px 8px;font-size:9px;font-weight:950;letter-spacing:1px;background:rgba(5,19,12,.62);border:1px solid rgba(255,255,255,.14)}
-.art-player{background:radial-gradient(circle at 50% 75%,rgba(57,225,139,.27),transparent 45%),linear-gradient(135deg,#174a3c,#0a1d24)}
-.art-quiz{background:radial-gradient(circle at 50% 70%,rgba(198,255,77,.25),transparent 48%),linear-gradient(135deg,#4b4a19,#1a321e)}
-.art-goat{background:radial-gradient(circle at 50% 70%,rgba(255,195,77,.22),transparent 48%),linear-gradient(135deg,#4a263c,#1c1c38)}
-.art-club{background:radial-gradient(circle at 50% 70%,rgba(85,177,255,.24),transparent 48%),linear-gradient(135deg,#163e61,#10241e)}
-.card-body{padding:15px}
-.card-body h3{font-size:16px;margin:0 0 6px}
-.card-body p{font-size:11px;line-height:1.45;color:var(--muted);margin:0 0 13px;min-height:32px}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card-meta{font-size:10px;color:#d7f2df;font-weight:800}
-.play-btn,.primary-btn{border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(110deg,var(--lime),#65e9a0);color:#092016;font-weight:950;font-size:11px;cursor:pointer;box-shadow:0 5px 16px rgba(102,230,146,.12);transition:.15s}
-.play-btn:hover,.primary-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
-.daily{margin-top:19px;border:1px solid rgba(198,255,77,.24);border-radius:17px;padding:15px 17px;background:linear-gradient(100deg,rgba(198,255,77,.09),rgba(57,225,139,.05));display:flex;align-items:center;justify-content:space-between;gap:14px}
-.daily-left{display:flex;align-items:center;gap:12px}
-.daily-icon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:rgba(198,255,77,.13)}
-.daily h3{margin:0 0 3px;font-size:14px}
-.daily p{margin:0;color:var(--muted);font-size:11px}
-#game{display:none;max-width:760px;margin:24px auto 0;padding:clamp(18px,4vw,30px);border-radius:21px;border:1px solid rgba(198,255,77,.27);background:linear-gradient(145deg,#153a29,#0b2117);box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-#gameTitle{font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:800;letter-spacing:.3px}
-#progress{font-size:12px;font-weight:900;color:var(--lime);background:rgba(198,255,77,.1);border:1px solid rgba(198,255,77,.2);padding:7px 10px;border-radius:30px}
-.progress-track{height:6px;background:rgba(255,255,255,.09);border-radius:10px;overflow:hidden;margin-bottom:18px}
-#progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:10px;transition:width .3s}
-#question{font-family:"Inter",sans-serif;font-size:clamp(21px,3.5vw,29px);font-weight:800;line-height:1.5;letter-spacing:-.45px;margin:15px 0 20px;color:#fff}
-
-.visual-clue{display:none;position:relative;overflow:hidden;text-align:center;padding:0;margin:8px 0 19px;border-radius:18px;background:linear-gradient(120deg,#174a35,#102d25);border:1px solid rgba(198,255,77,.18);min-height:180px}
-.visual-clue svg{display:block;width:100%;height:auto;max-height:230px}
-.question-label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);font-weight:900;margin-bottom:7px}
-#question{max-width:650px}
-@media(max-width:520px){.visual-clue{min-height:140px}.visual-clue svg{max-height:180px}#answers button{font-size:14px;min-height:53px}}
-
-#answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#answers button{min-height:56px;text-align:left;padding:14px 16px;margin:0;border:1px solid rgba(211,255,225,.2);border-radius:12px;background:#1b4833;color:#f4fff7;font-family:"Inter",sans-serif;font-size:15px;line-height:1.4;font-weight:750;cursor:pointer;box-shadow:none}
-#answers button:hover:not(:disabled){border-color:var(--lime);background:#255a3d}
-#answers button:disabled{opacity:.72;cursor:default}
-#feedback{min-height:25px;margin:15px 0 5px;color:var(--lime);font-weight:900;font-size:13px}
-#score{font-size:12px;color:#d9f1e1;font-weight:850}
-.game-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.secondary-btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#eafff0;padding:10px 13px;border-radius:10px;font-size:11px;font-weight:850;cursor:pointer}
-.result-box{text-align:center;padding:15px 5px}
-.result-emoji{font-size:56px}
-.result-box h3{font-size:27px;margin:8px 0}
-.result-box p{color:var(--muted);font-size:13px}
-footer{text-align:center;color:#88a997;font-size:11px;border-top:1px solid rgba(255,255,255,.07);padding:22px 14px}
-@media(max-width:850px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){
- .topbar{padding:13px 14px}.brand{font-size:11px}.stat-pill{font-size:10px;padding:7px 9px}
- .hero{padding:8px 14px 17px}.hero h1{font-size:28px;margin:7px 0}.hero p{font-size:11px}
- main{padding:8px 13px 40px}.section-head h2{font-size:20px}.section-note{display:none}
- .games{gap:10px}.game-card{min-height:245px;border-radius:15px}.art{height:112px}.art-icon{font-size:52px}
- .card-body{padding:12px}.card-body h3{font-size:14px}.card-body p{font-size:10px;min-height:42px}
- .card-meta{font-size:9px}.play-btn{font-size:10px;padding:9px 10px}
- .daily{padding:12px}.daily p{max-width:190px;line-height:1.4}
- #answers{grid-template-columns:1fr}
-}
-@media(max-width:350px){.games{grid-template-columns:1fr}.game-card{min-height:220px}.art{height:125px}}
+:root{--bg:#07111f;--panel:#101f32;--panel2:#142840;--line:#263c55;--text:#f4f8ff;--muted:#9db0c7;--green:#a3f36b;--cyan:#55d9e8;--gold:#ffd166;--red:#ff7777;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#183654 0,transparent 45%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid #ffffff12}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px}.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--green);color:#102016;display:grid;place-items:center;font-size:21px}
+.top-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);background:#0d1b2b;color:var(--text);padding:8px 12px;border-radius:999px;font-size:13px}
+.hero{padding:38px 0 24px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center}.eyebrow{color:var(--green);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-2px;margin:10px 0 14px;max-width:680px}.hero p{color:var(--muted);max-width:580px;margin:0 0 20px}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:850;transition:transform .15s,filter .15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.primary{background:var(--green);color:#102016}.secondary{background:#1b3550;color:var(--text);border:1px solid #35516d}.small{padding:9px 12px;font-size:13px}
+.hero-art{min-height:210px;border:1px solid #29435e;border-radius:24px;background:linear-gradient(145deg,#173653,#0e1c2e 70%);display:grid;place-items:center;position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:250px;height:250px}.hero-art:after{width:170px;height:170px}.ball{font-size:104px;filter:drop-shadow(0 15px 20px #0008);z-index:1;animation:float 3s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(8deg)}}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 26px}.stat{background:#0d1b2b;border:1px solid var(--line);padding:13px;border-radius:15px}.stat strong{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{font-size:23px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.daily{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:linear-gradient(110deg,#1d3c31,#132b35 65%,#142940);border:1px solid #42694c;border-radius:var(--radius);padding:20px}.daily h2{margin:5px 0;font-size:22px}.daily p{margin:0;color:#c1d2d0;font-size:14px}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.game{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;min-height:218px;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#57748e}.game-art{height:86px;border-radius:13px;background:linear-gradient(135deg,#203e5c,#14263c);display:grid;place-items:center;font-size:44px;margin-bottom:13px}.game h3{font-size:17px;margin:0 0 5px}.game p{color:var(--muted);font-size:12px;margin:0 0 14px;flex:1}.game .btn{width:100%}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:13px}.profile-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.profile-card h3{margin:0 0 8px}.level-line{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.progress{height:9px;background:#26394d;border-radius:99px;overflow:hidden;margin:10px 0}.progress>span{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s}
+footer{padding:30px 0 42px;color:var(--muted);font-size:12px;text-align:center}
+.modal{position:fixed;inset:0;background:#020812df;display:none;align-items:center;justify-content:center;padding:16px;z-index:10;overflow:auto}.modal.open{display:flex}.dialog{width:min(620px,100%);background:#0e1d2e;border:1px solid #35506b;border-radius:22px;padding:22px;box-shadow:0 25px 90px #0009;max-height:92vh;overflow:auto}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.dialog h2{margin:0}.close{background:#1b3047;color:white;border:0;border-radius:10px;padding:8px 12px}.game-meta{color:var(--muted);font-size:13px;margin:8px 0 15px}.visual{height:145px;background:linear-gradient(135deg,#1b3d5a,#13263d);border:1px solid #34516b;border-radius:16px;display:grid;place-items:center;margin:14px 0;font-size:65px;position:relative;overflow:hidden}.visual .shirt{width:78px;height:90px;background:#e9f0f6;clip-path:polygon(25% 0,75% 0,100% 22%,82% 42%,72% 30%,72% 100%,28% 100%,28% 30%,18% 42%,0 22%);display:grid;place-items:center;color:#172638;font-weight:1000;font-size:30px}.visual .shirt.dark{background:#db4a4a;color:#fff}
+.question{font-size:21px;font-weight:850;margin:12px 0 16px;line-height:1.3}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{padding:13px;text-align:left;border-radius:12px;border:1px solid #36516c;background:#142941;color:white;font-weight:750}.answer:hover{border-color:var(--cyan);background:#1a3651}.answer.correct{background:#1e472e;border-color:var(--green)}.answer.wrong{background:#51272d;border-color:var(--red)}.answer:disabled{cursor:default}
+.feedback{min-height:45px;margin:13px 0;color:var(--muted);font-size:14px}.dialog-foot{display:flex;justify-content:space-between;gap:10px;align-items:center}.result{text-align:center;padding:15px 0}.result .bigscore{font-size:52px;font-weight:950;color:var(--green)}.result p{color:var(--muted)}
+.notice{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding-top:28px}.hero-art{min-height:145px}.ball{font-size:78px}.games{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{width:min(100% - 22px,1120px)}.topbar{padding:12px 0}.brand{font-size:13px}.top-actions .pill{padding:7px 9px}.hero{gap:14px}h1{letter-spacing:-1.3px}.statrow{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.daily{grid-template-columns:1fr;padding:16px}.daily .btn{width:100%}.profile{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.dialog{padding:17px}.question{font-size:19px}}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="brand"><span class="brand-ball">⚽</span> FOOTBALL CHALLENGE ARENA</div>
-  <div class="top-stats"><span class="stat-pill">🏆 Best: <b id="bestScore">0</b></span><span class="stat-pill">🔥 Streak: <b id="streak">0</b></span></div>
-</div>
-
-<header class="hero">
-  <div class="hero-kicker">YOUR FOOTBALL PLAYGROUND</div>
-  <h1>ENTER THE <span>ARENA.</span> PLAY!</h1>
-  <p>Quick football challenges. Big bragging rights. How well do you really know the beautiful game?</p>
-  <div class="hero-tags"><span>⚡ QUICK GAMES</span><span>🏆 EARN POINTS</span><span>🎯 BEAT YOUR BEST</span></div>
+<div class="wrap">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">⚽</span> FOOTBALL CHALLENGE ARENA</div>
+  <div class="top-actions"><span class="pill" id="levelPill">Rookie</span><span class="pill">⭐ <b id="topXp">0</b> XP</span></div>
 </header>
 
 <main>
-  <div class="section-head">
-    <div><div class="eyebrow">CHOOSE YOUR GAME</div><h2>Ready for a challenge?</h2></div>
-    <div class="section-note">Play a quick round • Score points</div>
+<section class="hero">
+  <div>
+    <div class="eyebrow">Your football brain. Your arena.</div>
+    <h1>PLAY THE GAME.<br><span style="color:var(--green)">PROVE YOUR</span> FOOTBALL IQ.</h1>
+    <p>Guess players, recognise clubs and test your football knowledge. Play free, beat your best score and challenge your friends.</p>
+    <button class="btn primary" onclick="startGame('player')">⚡ Start Playing</button>
+    <button class="btn secondary" onclick="document.getElementById('gamesSection').scrollIntoView({behavior:'smooth'})">Explore Games</button>
   </div>
+  <div class="hero-art" aria-label="Football illustration"><div class="ball">⚽</div></div>
+</section>
 
-  <section class="games" id="games">
-    <article class="game-card">
-      <div class="art art-player"><span class="art-label">MYSTERY PLAYER</span><div class="art-icon">🕵️‍♂️</div></div>
-      <div class="card-body"><h3>Guess The Player</h3><p>Read the clues. Spot the superstar. Can you get them all?</p><div class="card-bottom"><span class="card-meta">🎯 3 QUESTIONS</span><button class="play-btn" onclick="start('player')">PLAY NOW →</button></div></div>
-    </article>
-    <article class="game-card">
-      <div class="art art-quiz"><span class="art-label">BRAIN TEST</span><div class="art-icon">🧠⚽</div></div>
-      <div class="card-body"><h3>Football IQ Quiz</h3><p>Rules, records and football facts. Prove your knowledge!</p><div class="card-bottom"><span class="card-meta">⚡ 5 QUESTIONS</span><button class="play-btn" onclick="start('quiz')">PLAY NOW →</button></div></div>
-    </article>
-    <article class="game-card">
-      <div class="art art-goat"><span class="art-label">THE BIG DEBATE</span><div class="art-icon">🐐⚔️🐐</div></div>
-      <div class="card-body"><h3>Messi vs Ronaldo</h3><p>Pick your favourite legend and stand by your choice!</p><div class="card-bottom"><span class="card-meta">🔥 FAN PICK</span><button class="play-btn" onclick="start('battle')">PLAY NOW →</button></div></div>
-    </article>
-    <article class="game-card">
-      <div class="art art-club"><span class="art-label">BADGE DETECTIVE</span><div class="art-icon">🏟️🏆</div></div>
-      <div class="card-body"><h3>Guess The Club</h3><p>Decode the clues and identify famous football clubs.</p><div class="card-bottom"><span class="card-meta">🔎 3 QUESTIONS</span><button class="play-btn" onclick="start('club')">PLAY NOW →</button></div></div>
-    </article>
-  </section>
+<div class="statrow">
+  <div class="stat"><strong id="bestStat">0</strong><span>PERSONAL BEST</span></div>
+  <div class="stat"><strong id="playedStat">0</strong><span>GAMES PLAYED</span></div>
+  <div class="stat"><strong id="xpStat">0</strong><span>TOTAL XP</span></div>
+</div>
 
-  <section class="daily">
-    <div class="daily-left"><div class="daily-icon">📅</div><div><h3>Daily Football Challenge</h3><p>Come back every day, play a round and build your streak!</p></div></div>
-    <button class="play-btn" onclick="start('daily')">TAKE CHALLENGE →</button>
-  </section>
+<section class="daily">
+  <div><div class="eyebrow">TODAY'S SPECIAL</div><h2>🏆 Daily Football Challenge</h2><p>5 questions. One daily score. Come back tomorrow for a fresh challenge.</p></div>
+  <button class="btn primary" id="dailyBtn" onclick="startGame('daily')">Play Daily Challenge →</button>
+</section>
 
-  <section id="game" aria-live="polite">
-    <div class="game-top"><div id="gameTitle">Challenge</div><div id="progress">Question 1 / 3</div></div>
-    <div class="progress-track"><div id="progressFill"></div></div>
-    <div class="visual-clue" id="visualClue"></div>
-    <div id="question"></div>
-    <div id="answers"></div>
-    <div id="feedback"></div>
-    <div id="score"></div>
-    <div class="game-actions"><button class="secondary-btn" onclick="back()">← ALL GAMES</button></div>
-  </section>
+<section id="gamesSection">
+  <div class="section-head"><div><h2>Choose Your Challenge</h2><p>Pick a game and show what you know.</p></div></div>
+  <div class="games">
+    <article class="game"><div class="game-art">🕵️‍♂️</div><h3>Guess The Player</h3><p>Use clues and shirt numbers to identify famous footballers.</p><button class="btn secondary small" onclick="startGame('player')">Play Now</button></article>
+    <article class="game"><div class="game-art">🧠</div><h3>Football IQ Quiz</h3><p>Test your knowledge of football history, rules and tournaments.</p><button class="btn secondary small" onclick="startGame('iq')">Play Now</button></article>
+    <article class="game"><div class="game-art">⚔️</div><h3>Messi vs Ronaldo</h3><p>Answer fair, factual questions about two legendary careers.</p><button class="btn secondary small" onclick="startGame('battle')">Play Now</button></article>
+    <article class="game"><div class="game-art">🏟️</div><h3>Guess The Club</h3><p>Identify a club from its country, league and history clues.</p><button class="btn secondary small" onclick="startGame('club')">Play Now</button></article>
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><div><h2>Your Football Profile</h2><p>Your progress is saved on this device.</p></div></div>
+  <div class="profile">
+    <div class="profile-card"><h3>⭐ <span id="profileLevel">Rookie</span></h3><div class="level-line"><span>Level progress</span><span id="xpProgressText">0 / 100 XP</span></div><div class="progress"><span id="xpProgress"></span></div><div class="notice">Earn XP by completing games and daily challenges.</div></div>
+    <div class="profile-card"><h3>📈 Your Record</h3><p style="margin:6px 0;color:var(--muted);font-size:14px">Best score: <b id="profileBest" style="color:white">0</b> &nbsp;·&nbsp; Completed: <b id="profilePlayed" style="color:white">0</b></p><button class="btn secondary small" onclick="shareProfile()">Share My Record</button> <button class="btn secondary small" onclick="resetProgress()">Reset</button></div>
+  </div>
+</section>
 </main>
-<footer>⚽ Football Challenge Arena · Play fair. Play for fun.</footer>
+<footer>Made for football fans. Free to play · No betting · No cash prizes.<br>Scores are saved locally in your browser.</footer>
+</div>
+
+<div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog">
+  <div class="dialog-head"><h2 id="modalTitle">Challenge</h2><button class="close" onclick="closeModal()" aria-label="Close">✕</button></div>
+  <div class="game-meta" id="gameMeta">Question 1 of 10</div>
+  <div id="gameContent"></div>
+ </div>
+</div>
 
 <script>
-const data={
+const BANK = {
  player:[
-  ["I am from Argentina and won the 2022 FIFA World Cup. Who am I?","Lionel Messi",["Lionel Messi","Cristiano Ronaldo","Neymar","Kylian Mbappe"],"🇦🇷"],
-  ["I am Portuguese and famous for my powerful shots and goal celebrations.","Cristiano Ronaldo",["Neymar","Cristiano Ronaldo","Mohamed Salah","Luka Modric"],"🇵🇹"],
-  ["I am Brazilian, known for flair, tricks and incredible dribbling.","Neymar",["Erling Haaland","Neymar","Harry Kane","Kevin De Bruyne"],"🇧🇷"]
+  {q:"This Argentine forward won the 2022 FIFA World Cup and spent many years at Barcelona. Who is he?",v:"🇦🇷",a:["Lionel Messi","Sergio Agüero","Ángel Di María","Paulo Dybala"],c:0,e:"Lionel Messi captained Argentina to the 2022 World Cup title."},
+  {q:"Which Portuguese forward is famous for wearing number 7 for much of his career?",v:"🇵🇹",a:["Bruno Fernandes","Cristiano Ronaldo","Bernardo Silva","João Félix"],c:1,e:"Cristiano Ronaldo is widely associated with the number 7 shirt."},
+  {q:"Which French striker scored a hat-trick in the 2022 World Cup final?",v:"🇫🇷",a:["Olivier Giroud","Antoine Griezmann","Kylian Mbappé","Karim Benzema"],c:2,e:"Kylian Mbappé scored three times in the 2022 final."},
+  {q:"Which Brazilian legend was nicknamed O Rei, meaning The King?",v:"🇧🇷",a:["Ronaldinho","Ronaldo Nazário","Pelé","Kaká"],c:2,e:"Pelé was known around the world as O Rei."},
+  {q:"Which Egyptian forward is strongly associated with Liverpool?",v:"🇪🇬",a:["Mohamed Salah","Sadio Mané","Riyad Mahrez","Achraf Hakimi"],c:0,e:"Mohamed Salah joined Liverpool in 2017."},
+  {q:"Which Croatian midfielder won the 2018 Ballon d'Or?",v:"🇭🇷",a:["Ivan Rakitić","Luka Modrić","Mateo Kovačić","Mario Mandžukić"],c:1,e:"Luka Modrić won the 2018 Ballon d'Or."},
+  {q:"Which Norwegian striker joined Manchester City in 2022?",v:"🇳🇴",a:["Martin Ødegaard","Erling Haaland","Alexander Sørloth","Joshua King"],c:1,e:"Erling Haaland moved to Manchester City in 2022."},
+  {q:"Which Spanish midfielder is known for his role in Spain's 2010 World Cup win?",v:"🇪🇸",a:["Andrés Iniesta","David Villa","Fernando Torres","Sergio Ramos"],c:0,e:"Andrés Iniesta scored the winning goal in the 2010 final."},
+  {q:"Which Belgian midfielder is known for his passing and creativity at Manchester City?",v:"🇧🇪",a:["Eden Hazard","Romelu Lukaku","Kevin De Bruyne","Thibaut Courtois"],c:2,e:"Kevin De Bruyne is known for elite vision and passing."},
+  {q:"Which goalkeeper captained Italy to the 2006 World Cup title?",v:"🇮🇹",a:["Gianluigi Buffon","Dino Zoff","Gianluigi Donnarumma","Walter Zenga"],c:0,e:"Gianluigi Buffon was Italy's goalkeeper in 2006."}
  ],
- quiz:[
-  ["How many players does one football team have on the pitch at kick-off?","11",["9","10","11","12"],"👥"],
-  ["Which country won the 2022 FIFA World Cup?","Argentina",["France","Brazil","Argentina","Germany"],"🏆"],
-  ["How long is a standard football match, excluding added time?","90 minutes",["60 minutes","80 minutes","90 minutes","100 minutes"],"⏱️"],
-  ["Which card means a player is sent off?","Red",["Yellow","Blue","Red","Green"],"🟥"],
-  ["Which organisation governs world football?","FIFA",["UEFA","FIFA","AFC","IOC"],"🌍"]
+ iq:[
+  {q:"How many players from one team are normally on the pitch at the start of a football match?",v:"⚽",a:["9","10","11","12"],c:2,e:"A standard team starts with 11 players, including the goalkeeper."},
+  {q:"How long is a standard match, excluding added time and extra time?",v:"⏱️",a:["80 minutes","90 minutes","100 minutes","120 minutes"],c:1,e:"A standard match has two 45-minute halves."},
+  {q:"Which country won the first men's FIFA World Cup in 1930?",v:"🏆",a:["Brazil","Italy","Uruguay","Argentina"],c:2,e:"Uruguay hosted and won the inaugural tournament."},
+  {q:"What colour card means a player is sent off?",v:"🟥",a:["Blue","Yellow","Red","Green"],c:2,e:"A red card means the player is dismissed."},
+  {q:"Which part of the body cannot normally play the ball for an outfield player?",v:"🙌",a:["Head","Chest","Foot","Hand/arm"],c:3,e:"Outfield players cannot deliberately handle the ball, subject to the Laws of the Game."},
+  {q:"How many points does a team receive for a league win?",v:"📊",a:["1","2","3","4"],c:2,e:"Most football leagues award three points for a win."},
+  {q:"What is awarded when a defender commits a direct-free-kick offence inside their own penalty area?",v:"🥅",a:["Corner","Penalty kick","Throw-in","Drop ball"],c:1,e:"A penalty kick is awarded for a direct-free-kick offence inside the penalty area."},
+  {q:"Which competition is contested by national teams from Europe?",v:"🌍",a:["Copa América","AFC Asian Cup","UEFA European Championship","AFCON"],c:2,e:"The UEFA European Championship is Europe's national-team competition."},
+  {q:"What is the name of the area where the goalkeeper can handle the ball?",v:"🧤",a:["Centre circle","Penalty area","Corner arc","Technical area"],c:1,e:"The goalkeeper may handle the ball inside their own penalty area, subject to the Laws."},
+  {q:"What does a hat-trick mean?",v:"🎯",a:["Two goals","Three goals by one player","Three assists","A clean sheet"],c:1,e:"A hat-trick is when one player scores three goals in a match."}
+ ],
+ battle:[
+  {q:"Which player captained Argentina when they won the 2022 FIFA World Cup?",v:"🏆",a:["Cristiano Ronaldo","Lionel Messi","Both","Neither"],c:1,e:"Lionel Messi captained Argentina in the 2022 tournament."},
+  {q:"Cristiano Ronaldo represents which men's national team?",v:"🇵🇹",a:["Spain","Brazil","Portugal","Argentina"],c:2,e:"Ronaldo represents Portugal."},
+  {q:"Which player won the 2018 Ballon d'Or?",v:"🥇",a:["Lionel Messi","Cristiano Ronaldo","Luka Modrić","Neymar"],c:2,e:"Luka Modrić won the 2018 award."},
+  {q:"Which player is from Argentina?",v:"🇦🇷",a:["Cristiano Ronaldo","Lionel Messi","Both","Neither"],c:1,e:"Messi was born in Rosario, Argentina."},
+  {q:"Which player won the UEFA Euro 2016 with Portugal?",v:"🇵🇹",a:["Cristiano Ronaldo","Lionel Messi","Both","Neither"],c:0,e:"Ronaldo was part of Portugal's Euro 2016 winning team."},
+  {q:"Which player won the 2022 FIFA World Cup?",v:"🌍",a:["Cristiano Ronaldo","Lionel Messi","Both","Neither"],c:1,e:"Messi and Argentina won the 2022 World Cup."},
+  {q:"Which player is widely known by the nickname CR7?",v:"7️⃣",a:["Lionel Messi","Cristiano Ronaldo","Both","Neither"],c:1,e:"CR7 combines Cristiano Ronaldo's initials and famous shirt number."},
+  {q:"Which player won the 2021 Copa América with Argentina?",v:"🏆",a:["Cristiano Ronaldo","Lionel Messi","Both","Neither"],c:1,e:"Messi won the 2021 Copa América with Argentina."},
+  {q:"Which player represented Portugal at the 2006 World Cup?",v:"🇵🇹",a:["Cristiano Ronaldo","Lionel Messi","Both","Neither"],c:0,e:"Ronaldo represented Portugal at the 2006 World Cup."},
+  {q:"Which player made his senior international debut for Argentina in 2005?",v:"🇦🇷",a:["Cristiano Ronaldo","Lionel Messi","Both","Neither"],c:1,e:"Messi made his Argentina senior debut in 2005."}
  ],
  club:[
-  ["This Spanish club plays its home matches at the Santiago Bernabeu.","Real Madrid",["Barcelona","Real Madrid","Atletico Madrid","Sevilla"],"🇪🇸"],
-  ["This English club plays at Anfield.","Liverpool",["Chelsea","Arsenal","Liverpool","Everton"],"🏟️"],
-  ["This Spanish club is famous for its home at Camp Nou.","Barcelona",["Barcelona","Real Madrid","Valencia","Villarreal"],"🔵🔴"]
+  {q:"This English club plays at Anfield and is known as the Reds. Which club is it?",v:"🔴",a:["Arsenal","Liverpool","Chelsea","Everton"],c:1,e:"Liverpool play their home matches at Anfield."},
+  {q:"This Spanish club plays at the Santiago Bernabéu. Identify the club.",v:"🏟️",a:["Atlético Madrid","Sevilla","Real Madrid","Valencia"],c:2,e:"Real Madrid play at the Santiago Bernabéu."},
+  {q:"Which Italian club is nicknamed the Old Lady?",v:"⚫",a:["AC Milan","Inter","Juventus","Napoli"],c:2,e:"Juventus are commonly known as La Vecchia Signora."},
+  {q:"Which German club plays its home games at the Allianz Arena?",v:"🔴",a:["Borussia Dortmund","Bayern Munich","RB Leipzig","Bayer Leverkusen"],c:1,e:"Bayern Munich play at the Allianz Arena."},
+  {q:"Which French club plays at the Parc des Princes?",v:"🔵",a:["Marseille","Lyon","Monaco","Paris Saint-Germain"],c:3,e:"Paris Saint-Germain play at the Parc des Princes."},
+  {q:"Which English club is associated with the Emirates Stadium?",v:"🔴",a:["Tottenham","Arsenal","West Ham","Newcastle"],c:1,e:"Arsenal play their home matches at the Emirates Stadium."},
+  {q:"Which Spanish club is based in Barcelona and plays at the Olympic Stadium during stadium renovation?",v:"🔵🔴",a:["Espanyol","Girona","FC Barcelona","Getafe"],c:2,e:"FC Barcelona's home ground is Camp Nou; they temporarily used the Olympic Stadium during renovation."},
+  {q:"Which Dutch club is based in Amsterdam?",v:"🇳🇱",a:["PSV","Feyenoord","Ajax","AZ Alkmaar"],c:2,e:"Ajax are based in Amsterdam."},
+  {q:"Which Portuguese club plays at Estádio da Luz?",v:"🦅",a:["Porto","Sporting CP","Benfica","Braga"],c:2,e:"Benfica play at Estádio da Luz."},
+  {q:"Which English club is known as the Toffees?",v:"🔵",a:["Everton","Manchester City","Chelsea","Leicester City"],c:0,e:"Everton are known as the Toffees."}
  ]
 };
-let questions=[],index=0,points=0,mode="",answered=false;
+const LEVELS=[["Rookie",0],["Rising Star",100],["Skilled Player",250],["Pro Player",500],["Football Expert",850],["Legend",1300]];
 const $=id=>document.getElementById(id);
-function getBest(){return Number(localStorage.getItem("fcaBest")||0)}
-function refreshStats(){$("bestScore").textContent=getBest();$("streak").textContent=Number(localStorage.getItem("fcaStreak")||0)}
-function updateStreak(){
- const today=new Date().toISOString().slice(0,10),last=localStorage.getItem("fcaLastDay");
- if(last!==today){const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);let n=Number(localStorage.getItem("fcaStreak")||0);n=(last===yesterday)?n+1:1;localStorage.setItem("fcaStreak",n);localStorage.setItem("fcaLastDay",today)}
- refreshStats();
-}
-function start(type){
- mode=type;index=0;points=0;answered=false;
- $("games").style.display="none";document.querySelector(".section-head").style.display="none";document.querySelector(".daily").style.display="none";$("game").style.display="block";
- if(type==="battle"){showBattle();$("game").scrollIntoView({behavior:"smooth",block:"start"});return}
- questions=(type==="daily"?[...data.player,...data.quiz,...data.club].sort(()=>Math.random()-.5).slice(0,5):data[type].slice().sort(()=>Math.random()-.5));
- $("gameTitle").textContent=type==="player"?"🕵️ Guess The Player":type==="club"?"🏟️ Guess The Club":type==="daily"?"📅 Daily Challenge":"🧠 Football IQ Quiz";
- showQuestion();$("game").scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function makeScene(kind, emoji){
- const safe = (emoji||"⚽").replace(/[<>&"]/g,"");
- const common = `<defs>
-  <linearGradient id="pitch" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#1c7049"/><stop offset="1" stop-color="#0b3025"/></linearGradient>
-  <linearGradient id="shine" x1="0" x2="1"><stop stop-color="#d4ff66"/><stop offset="1" stop-color="#42df98"/></linearGradient>
-  <filter id="glow"><feGaussianBlur stdDeviation="7"/></filter>
- </defs>`;
- if(kind==="player"){
-  return `<svg viewBox="0 0 760 230" role="img" aria-label="Illustration of a mystery football player in a stadium">${common}
-  <rect width="760" height="230" fill="#102e2a"/><circle cx="575" cy="110" r="100" fill="#a8ff55" opacity=".09" filter="url(#glow)"/>
-  <path d="M0 150 Q180 90 360 145 T760 125 V230 H0Z" fill="url(#pitch)"/>
-  <path d="M0 190 Q180 130 360 185 T760 165" fill="none" stroke="#baff69" stroke-opacity=".35" stroke-width="2"/>
-  <g opacity=".3" stroke="#eaffee" fill="none"><path d="M40 70 H720 M40 85 H720 M40 100 H720" stroke-width="2"/><path d="M100 0 V120 M220 0 V120 M340 0 V120 M460 0 V120 M580 0 V120 M700 0 V120"/></g>
-  <circle cx="380" cy="63" r="25" fill="#f0bd91"/><path d="M354 61 Q355 30 383 34 Q407 34 407 62 L397 53 366 54Z" fill="#17251f"/>
-  <path d="M340 96 Q380 78 420 96 L444 177 Q382 196 316 177Z" fill="url(#shine)" stroke="#eaffc5" stroke-width="3"/>
-  <path d="M353 174 L345 218 M407 174 L417 218" stroke="#f0bd91" stroke-width="17" stroke-linecap="round"/>
-  <path d="M345 218 L326 222 M417 218 L438 222" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-  <text x="380" y="146" text-anchor="middle" font-size="42" font-weight="900" fill="#123321">?</text>
-  <circle cx="525" cy="185" r="20" fill="#f8fff4"/><path d="M516 176 l9 -5 9 6 -2 11 -10 4 -8 -7Z" fill="#18382a"/>
-  <text x="62" y="55" fill="#d7ff91" font-size="16" font-weight="900" letter-spacing="4">MYSTERY STAR</text><text x="62" y="80" fill="#fff" font-size="13">Can you identify the player?</text></svg>`;
- }
- if(kind==="club"){
-  return `<svg viewBox="0 0 760 230" role="img" aria-label="Illustration of a mystery football club stadium">${common}
-  <rect width="760" height="230" fill="#102c43"/><circle cx="565" cy="85" r="100" fill="#60c6ff" opacity=".13" filter="url(#glow)"/>
-  <path d="M0 112 Q170 20 380 90 Q590 15 760 105 V230 H0Z" fill="#193e5a"/>
-  <path d="M60 120 L120 62 H640 L700 120 V230 H60Z" fill="#102c38" stroke="#69c7ff" stroke-opacity=".45" stroke-width="3"/>
-  <path d="M90 130 H670 V230 H90Z" fill="url(#pitch)"/><path d="M380 130 V230 M90 180 H670" stroke="#d8ffe3" stroke-opacity=".5" stroke-width="2" fill="none"/>
-  <path d="M300 50 L380 28 L460 50 L450 133 Q380 177 310 133Z" fill="url(#shine)" stroke="#f3ffd8" stroke-width="5"/>
-  <text x="380" y="103" text-anchor="middle" font-size="56" font-weight="900" fill="#143625">?</text>
-  <text x="62" y="42" fill="#a9e2ff" font-size="16" font-weight="900" letter-spacing="4">BADGE DETECTIVE</text><text x="62" y="64" fill="#fff" font-size="13">Which club is hiding here?</text></svg>`;
- }
- if(kind==="battle"){
-  return `<svg viewBox="0 0 760 230" role="img" aria-label="Two football legends facing off in a stadium">${common}
-  <rect width="760" height="230" fill="#241c3c"/><path d="M0 160 Q180 85 380 150 Q580 85 760 160 V230 H0Z" fill="#183c2d"/>
-  <circle cx="190" cy="95" r="74" fill="#39e18b" opacity=".13"/><circle cx="570" cy="95" r="74" fill="#ffc56b" opacity=".13"/>
-  <g><circle cx="190" cy="62" r="27" fill="#bd8765"/><path d="M160 62 Q160 25 192 31 Q220 33 218 65 L205 50 174 52Z" fill="#26332b"/><path d="M140 100 Q190 78 240 100 L258 190 H122Z" fill="#46a9f5"/><text x="190" y="154" text-anchor="middle" font-size="35" font-weight="900" fill="white">10</text></g>
-  <g><circle cx="570" cy="62" r="27" fill="#d49a73"/><path d="M542 54 Q555 25 586 37 L598 60 584 51 552 54Z" fill="#26332b"/><path d="M520 100 Q570 78 620 100 L638 190 H502Z" fill="#e9e9e9"/><text x="570" y="154" text-anchor="middle" font-size="35" font-weight="900" fill="#183328">7</text></g>
-  <text x="380" y="115" text-anchor="middle" font-size="36" font-weight="1000" fill="#d7ff7a">VS</text><text x="62" y="36" fill="#d7ff91" font-size="16" font-weight="900" letter-spacing="4">THE GOAT DEBATE</text></svg>`;
- }
- return `<svg viewBox="0 0 760 230" role="img" aria-label="Football quiz illustration with a pitch and trophy">${common}
- <rect width="760" height="230" fill="#29361d"/><circle cx="565" cy="80" r="105" fill="#d5ff62" opacity=".12" filter="url(#glow)"/>
- <path d="M0 150 Q200 90 380 150 T760 140 V230 H0Z" fill="url(#pitch)"/>
- <path d="M80 160 H680 V230 H80Z" stroke="#eaffdf" stroke-opacity=".4" stroke-width="2" fill="none"/><path d="M380 160 V230 M80 195 H680" stroke="#eaffdf" stroke-opacity=".4" stroke-width="2"/>
- <path d="M330 60 H430 L417 118 Q380 148 343 118Z" fill="url(#shine)" stroke="#fff4c8" stroke-width="4"/><path d="M330 73 Q280 55 300 105 Q315 125 347 112 M430 73 Q480 55 460 105 Q445 125 413 112" fill="none" stroke="#e9ffb6" stroke-width="12"/><path d="M380 126 V160 M348 164 H412" stroke="#f3ffd2" stroke-width="10" stroke-linecap="round"/>
- <text x="380" y="102" text-anchor="middle" font-size="26" font-weight="900" fill="#163522">IQ</text><text x="62" y="42" fill="#e5ff9a" font-size="16" font-weight="900" letter-spacing="4">FOOTBALL BRAIN TEST</text><text x="62" y="64" fill="#fff" font-size="13">Think fast. Pick the right answer.</text></svg>`;
-}
-
-function showQuestion(){
- answered=false;const q=questions[index];
- $("progress").textContent=`Question ${index+1} / ${questions.length}`;$("progressFill").style.width=(index/questions.length*100)+"%";
- $("visualClue").style.display="block";$("visualClue").innerHTML=makeScene(mode==="player"?"player":mode==="club"?"club":"quiz",q[3]);
- $("question").innerHTML=`<span class="question-label">YOUR QUESTION</span>${q[0]}`;
- $("answers").innerHTML=q[2].map(a=>`<button onclick="answer(this)">${a}</button>`).join("");
- $("feedback").textContent="";$("score").textContent=`⭐ Your score: ${points} points`;
-}
-function answer(btn){
- if(answered)return;answered=true;const q=questions[index],correct=btn.textContent===q[1];
- [...$("answers").querySelectorAll("button")].forEach(b=>{b.disabled=true;if(b.textContent===q[1])b.style.borderColor="#bfff4d"});
- if(correct){points+=10;$("feedback").textContent="✅ Brilliant! Correct answer · +10 points";}
- else $("feedback").textContent="💡 Not quite! Correct answer: "+q[1];
- $("score").textContent=`⭐ Your score: ${points} points`;
- const next=document.createElement("button");next.className="primary-btn";next.textContent=index===questions.length-1?"SEE MY RESULT →":"NEXT QUESTION →";next.onclick=()=>{index++;if(index<questions.length)showQuestion();else finish()};$("answers").appendChild(next);
-}
-function finish(){
- $("progress").textContent="Challenge complete";$("progressFill").style.width="100%";$("visualClue").style.display="none";
- if(points>getBest())localStorage.setItem("fcaBest",points);updateStreak();
- const total=questions.length*10,remark=points===total?"PERFECT GAME! 🏆":points>=total/2?"GREAT PLAY! ⚽":"GOOD TRY! 💪";
- $("question").innerHTML=`<div class="result-box"><div class="result-emoji">${points===total?"🏆":"⚽"}</div><h3>${remark}</h3><p>You scored <strong style="color:#c6ff4d">${points} / ${total}</strong> points</p><p>Your best score: ${getBest()} points</p></div>`;
- $("answers").innerHTML='<button class="primary-btn" onclick="start(mode)">PLAY AGAIN ↻</button><button class="secondary-btn" onclick="shareScore()">SHARE SCORE ↗</button>';
- $("feedback").textContent="Challenge a friend and see if they can beat your score!";
- $("score").textContent="";
-}
-function showBattle(){
- $("gameTitle").textContent="🐐 The GOAT Debate";$("progress").textContent="MAKE YOUR PICK";$("progressFill").style.width="100%";
- $("visualClue").style.display="block";$("visualClue").innerHTML=makeScene("battle","");
- $("question").innerHTML=`<span class="question-label">MAKE YOUR PICK</span>One question. Two legends. Who is your favourite?`;
-$("answers").innerHTML=`<button onclick="vote('Lionel Messi')">🇦🇷 Lionel Messi</button><button onclick="vote('Cristiano Ronaldo')">🇵🇹 Cristiano Ronaldo</button>`;
- $("feedback").textContent="";$("score").textContent="There is no wrong pick — it is your choice!";
-}
-function vote(choice){
- const key="fcaVote";localStorage.setItem(key,choice);
- $("visualClue").innerHTML=makeScene("battle","");$("question").innerHTML=`You picked <span style="color:#c6ff4d">${choice}</span>!`;
- $("answers").innerHTML='<button class="primary-btn" onclick="shareVote()">SHARE MY PICK ↗</button><button class="secondary-btn" onclick="back()">CHOOSE ANOTHER GAME</button>';
- $("feedback").textContent="Fan debate unlocked. Ask a friend who they choose!";
- $("score").textContent="Your pick is saved on this device.";
-}
-function shareVote(){shareText("I picked "+localStorage.getItem("fcaVote")+" in the Messi vs Ronaldo debate at Football Challenge Arena! ⚽")}
-function shareScore(){shareText("I scored "+points+" points in Football Challenge Arena! 🏆 Can you beat my score? "+location.href)}
-function shareText(t){if(navigator.share)navigator.share({title:"Football Challenge Arena",text:t,url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert("Challenge copied! Share it with your friends."));else alert(t)}
-function back(){
- $("game").style.display="none";$("games").style.display="grid";document.querySelector(".section-head").style.display="flex";document.querySelector(".daily").style.display="flex";
- $("games").scrollIntoView({behavior:"smooth",block:"start"});
-}
-refreshStats();
+let state={questions:[],index:0,score:0,type:"player",answered:false,daily:false,friend:false};
+function getData(){try{return JSON.parse(localStorage.getItem("fca_profile")||'{"xp":0,"played":0,"best":0,"daily":""}')}catch(e){return {xp:0,played:0,best:0,daily:""}}}
+function saveData(d){localStorage.setItem("fca_profile",JSON.stringify(d));renderProfile()}
+function levelFor(xp){let current=LEVELS[0];for(const l of LEVELS)if(xp>=l[1])current=l;return current}
+function renderProfile(){const d=getData(),lv=levelFor(d.xp),next=LEVELS.find(x=>x[1]>d.xp),base=lv[1],pct=next?Math.min(100,(d.xp-base)/(next[1]-base)*100):100;$("topXp").textContent=d.xp;$("xpStat").textContent=d.xp;$("playedStat").textContent=d.played;$("bestStat").textContent=d.best;$("profileBest").textContent=d.best;$("profilePlayed").textContent=d.played;$("levelPill").textContent=lv[0];$("profileLevel").textContent=lv[0];$("xpProgress").style.width=pct+"%";$("xpProgressText").textContent=next?`${d.xp-base} / ${next[1]-base} XP`:"Max level reached";let today=new Date().toISOString().slice(0,10);if(d.daily===today){$("dailyBtn").textContent="Completed Today ✓";$("dailyBtn").disabled=true;$("dailyBtn").style.opacity=".65"}else{$("dailyBtn").textContent="Play Daily Challenge →";$("dailyBtn").disabled=false;$("dailyBtn").style.opacity="1"}}
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startGame(type){let d=getData(),today=new Date().toISOString().slice(0,10);if(type==="daily"&&d.daily===today)return;let pool=type==="daily"?shuffle([...BANK.player,...BANK.iq,...BANK.club]).slice(0,5):shuffle(BANK[type]||BANK.iq).slice(0,10);state={questions:pool,index:0,score:0,type,answered:false,daily:type==="daily",friend:new URLSearchParams(location.search).has("challenge")};$("modalTitle").textContent=({player:"Guess The Player",iq:"Football IQ Quiz",battle:"Messi vs Ronaldo",club:"Guess The Club",daily:"Daily Challenge"})[type];$("gameModal").classList.add("open");renderQuestion()}
+function renderQuestion(){let q=state.questions[state.index];state.answered=false;$("gameMeta").textContent=`Question ${state.index+1} of ${state.questions.length} · Score ${state.score}`;$("gameContent").innerHTML=`<div class="visual"><span>${q.v}</span></div><div class="question">${escapeHTML(q.q)}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(a)}</button>`).join("")}</div><div class="feedback" id="feedback" aria-live="polite">Choose your answer.</div><div class="dialog-foot"><span class="notice">Correct answer = 10 points</span><button class="btn primary small" id="nextBtn" style="display:none" onclick="nextQuestion()">${state.index===state.questions.length-1?"See Results":"Next Question →"}</button></div>`}
+function chooseAnswer(i){if(state.answered)return;state.answered=true;let q=state.questions[state.index],buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});if(i===q.c){state.score+=10;$("feedback").innerHTML="✅ Correct! "+escapeHTML(q.e)}else{$("feedback").innerHTML="❌ Not quite. "+escapeHTML(q.e)}$("gameMeta").textContent=`Question ${state.index+1} of ${state.questions.length} · Score ${state.score}`;$("nextBtn").style.display="inline-block"}
+function nextQuestion(){if(state.index<state.questions.length-1){state.index++;renderQuestion()}else finishGame()}
+function finishGame(){let d=getData(),total=state.questions.length*10,earned=state.score===0?10:20+Math.round(state.score/10)*2;d.played++;d.xp+=earned;d.best=Math.max(d.best,state.score);if(state.daily)d.daily=new Date().toISOString().slice(0,10);saveData(d);$("gameMeta").textContent="Challenge complete";$("gameContent").innerHTML=`<div class="result"><div style="font-size:48px">🏆</div><h2>Great effort!</h2><div class="bigscore">${state.score}<span style="font-size:20px;color:var(--muted)"> / ${total}</span></div><p>You earned <b style="color:var(--green)">${earned} XP</b>. ${state.score===total?"Perfect score! You're a football expert.":"Keep practising and beat your personal best."}</p><button class="btn primary" onclick="shareScore()">Challenge a Friend</button> <button class="btn secondary" onclick="closeModal()">Done</button></div>`}
+function closeModal(){$("gameModal").classList.remove("open")}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function shareScore(){let text=`I scored ${state.score}/${state.questions.length*10} in Football Challenge Arena! Can you beat my score?`;let url=location.origin+location.pathname+"?challenge="+encodeURIComponent(state.type);share(text,url)}
+function shareProfile(){let d=getData();share(`My Football Challenge Arena record: ${d.best} best points, ${d.xp} XP and ${d.played} games played. Can you beat me?`,location.href)}
+function share(text,url){if(navigator.share){navigator.share({title:"Football Challenge Arena",text,url}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+url).then(()=>alert("Challenge link copied! Share it with your friend."),()=>prompt("Copy this challenge:",text+" "+url))}else prompt("Copy this challenge:",text+" "+url)}
+function resetProgress(){if(confirm("Reset all saved scores and XP on this device?")){localStorage.removeItem("fca_profile");renderProfile()}}
+$("gameModal").addEventListener("click",e=>{if(e.target===$("gameModal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderProfile();
 </script>
 </body>
 </html>
