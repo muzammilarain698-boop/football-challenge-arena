@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Challenge Arena</title>
+<meta name="description" content="Play free football quizzes and challenges. Test your football knowledge!">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071b16;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#075b38,#071b16)}
+h1{font-size:32px;margin:8px}
+header p{color:#c6e8d5}
+main{max-width:850px;margin:auto;padding:20px}
+h2{text-align:center}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#102d24;padding:20px;border-radius:15px;border:1px solid #28523e}
+.card h3{margin-top:0}
+button{background:#21c477;color:#062116;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{background:#73e9ad}
+.option{display:block;width:100%;text-align:left;background:#214637;color:white}
+#game{display:none;margin-top:20px;background:#102d24;padding:22px;border-radius:15px}
+#question{font-size:20px;line-height:1.5}
+#feedback{color:#73e9ad;min-height:25px}
+footer{text-align:center;padding:25px;color:#a6c5b6}
+</style>
+</head>
+<body>
+<header>
+<div>⚽ FOOTBALL CHALLENGE ARENA</div>
+<h1>Can You Beat The Challenge?</h1>
+<p>Play. Guess. Test Your Football Knowledge!</p>
+</header>
+<main>
+<h2>🔥 Choose Your Game</h2>
+<div class="games">
+<div class="card">
+<h3>🕵️ Guess The Player</h3>
+<p>Can you identify the football star from the clues?</p>
+<button onclick="start('player')">PLAY NOW</button>
+</div>
+<div class="card">
+<h3>🧠 Football IQ Quiz</h3>
+<p>Test your knowledge of football rules and history.</p>
+<button onclick="start('quiz')">PLAY NOW</button>
+</div>
+<div class="card">
+<h3>🐐 Messi vs Ronaldo</h3>
+<p>Choose your favourite football legend!</p>
+<button onclick="start('battle')">PLAY NOW</button>
+</div>
+<div class="card">
+<h3>🏟️ Guess The Club</h3>
+<p>Identify famous clubs from their clues.</p>
+<button onclick="start('club')">PLAY NOW</button>
+</div>
+</div>
+<section id="game">
+<h2 id="gameTitle">Challenge</h2>
+<p id="progress"></p>
+<div id="question"></div>
+<div id="answers"></div>
+<p id="feedback"></p>
+<p id="score"></p>
+<button onclick="back()">Back to Games</button>
+</section>
+</main>
+<footer>Football Challenge Arena • Free Football Games</footer>
+<script>
+const data={
+player:[
+["I am from Argentina. I won the FIFA World Cup in 2022.","Lionel Messi",["Lionel Messi","Cristiano Ronaldo","Neymar","Mbappe"]],
+["I am Portuguese and famous for my incredible goal-scoring career.","Cristiano Ronaldo",["Neymar","Cristiano Ronaldo","Messi","Salah"]],
+["I am Brazilian and famous for my skills and dribbling.","Neymar",["Haaland","Neymar","Kane","Modric"]]
+],
+quiz:[
+["How many players does one football team have on the pitch at the start?","11",["9","10","11","12"]],
+["Which country won the 2022 FIFA World Cup?","Argentina",["France","Brazil","Argentina","Germany"]],
+["What is the standard length of a football match, excluding added time?","90 minutes",["60 minutes","80 minutes","90 minutes","100 minutes"]],
+["What colour card means a player is sent off?","Red",["Yellow","Blue","Red","Green"]],
+["Which body governs international football?","FIFA",["UEFA","FIFA","AFC","IOC"]]
+],
+club:[
+["This Spanish club plays at the Santiago Bernabeu.","Real Madrid",["Barcelona","Real Madrid","Atletico Madrid","Sevilla"]],
+["This English club plays at Anfield.","Liverpool",["Chelsea","Arsenal","Liverpool","Everton"]],
+["This Spanish club is famous for its Camp Nou stadium.","Barcelona",["Barcelona","Real Madrid","Valencia","Villarreal"]]
+]
+};
+let questions=[],index=0,points=0,mode="";
+function start(type){
+mode=type;index=0;points=0;
+document.querySelector(".games").style.display="none";
+document.getElementById("game").style.display="block";
+if(type==="battle"){
+document.getElementById("gameTitle").textContent="🐐 Messi vs Ronaldo";
+document.getElementById("progress").textContent="Who is your favourite?";
+document.getElementById("question").textContent="Choose your football GOAT!";
+document.getElementById("answers").innerHTML='<button onclick="vote(\'Messi\')">Lionel Messi</button><button onclick="vote(\'Ronaldo\')">Cristiano Ronaldo</button>';
+document.getElementById("feedback").textContent="";
+document.getElementById("score").textContent="";
+return;
+}
+questions=data[type].slice().sort(()=>Math.random()-.5);
+document.getElementById("gameTitle").textContent=type==="player"?"🕵️ Guess The Player":type==="club"?"🏟️ Guess The Club":"🧠 Football IQ Quiz";
+showQuestion();
+}
+function showQuestion(){
+let q=questions[index];
+document.getElementById("progress").textContent="Question "+(index+1)+" of "+questions.length;
+document.getElementById("question").textContent=q[0];
+document.getElementById("answers").innerHTML=q[2].map(a=>'<button class="option" onclick="answer(this)">'+a+'</button>').join("");
+document.getElementById("feedback").textContent="";
+document.getElementById("score").textContent="Score: "+points;
+}
+function answer(btn){
+let q=questions[index];
+let all=document.querySelectorAll("#answers button");
+all.forEach(b=>b.disabled=true);
+if(btn.textContent===q[1]){
+points+=10;document.getElementById("feedback").textContent="✅ Correct! +10 points";
+}else{
+document.getElementById("feedback").textContent="❌ Correct answer: "+q[1];
+}
+document.getElementById("score").textContent="Score: "+points;
+let next=document.createElement("button");
+next.textContent=index===questions.length-1?"See My Result":"Next Question";
+next.onclick=()=>{
+index++;
+if(index<questions.length)showQuestion();
+else finish();
+};
+document.getElementById("answers").appendChild(next);
+}
+function finish(){
+document.getElementById("progress").textContent="Challenge completed!";
+document.getElementById("question").textContent="🏆 Your score: "+points+" / "+(questions.length*10);
+document.getElementById("answers").innerHTML='<button onclick="start(\''+mode+'\')">PLAY AGAIN</button>';
+document.getElementById("feedback").textContent="Challenge your friends and beat their score!";
+document.getElementById("score").textContent="";
+}
+function vote(choice){
+document.getElementById("question").textContent="You chose "+choice+"!";
+document.getElementById("answers").innerHTML='<button onclick="back()">Choose Another Game</button>';
+document.getElementById("feedback").textContent="Share your choice with a football fan!";
+}
+function back(){
+document.getElementById("game").style.display="none";
+document.querySelector(".games").style.display="grid";
+}
+</script>
+</body>
+</html>
