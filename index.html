@@ -54,6 +54,7 @@ footer{text-align:center;color:#708b80;font-size:11px;padding:28px 10px}
 <div class="answers" id="answers"></div><div class="feedback" id="feedback"></div>
 <div class="game-actions"><span class="combo" id="comboText"></span><button id="nextBtn" onclick="nextQuestion()" disabled>Next Question →</button></div>
 </div>
+<div class="question-card" id="resultPanel" style="display:none"></div>
 </section>
 </main>
 <footer>Football Challenge Arena · Play fair, learn more, enjoy the game.</footer>
@@ -129,7 +130,12 @@ document.getElementById('dailyStatus').textContent=state.daily===new Date().toIS
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function startGame(k){
 kind=k;dailyMode=k==='daily';current=shuffle(BANK[k==='daily'?'iq':k]).slice(0,10);index=0;score=0;streak=0;answered=false;
-document.getElementById('homeView').style.display='none';document.getElementById('gameView').style.display='block';document.getElementById('gameName').textContent=dailyMode?'Daily Challenge':({player:'Guess The Player',iq:'Football IQ Quiz',battle:'Messi vs Ronaldo',club:'Guess The Club'}[k]);showQuestion();window.scrollTo(0,0)
+document.getElementById('questionCard').style.display='block';
+document.getElementById('resultPanel').style.display='none';
+document.getElementById('homeView').style.display='none';
+document.getElementById('gameView').style.display='block';
+document.getElementById('gameName').textContent=dailyMode?'Daily Challenge':({player:'Guess The Player',iq:'Football IQ Quiz',battle:'Messi vs Ronaldo',club:'Guess The Club'}[k]);
+showQuestion();window.scrollTo(0,0)
 }
 function showQuestion(){
 answered=false;let q=current[index];document.getElementById('questionCount').textContent='Question '+(index+1)+'/10';document.getElementById('questionProgress').style.width=(index*10)+'%';document.getElementById('qCategory').textContent=(kind==='daily'?'DAILY CHALLENGE':kind.toUpperCase())+' · ROUND '+(index+1);
@@ -142,13 +148,21 @@ document.getElementById('nextBtn').disabled=false;
 }
 function nextQuestion(){if(!answered)return;if(index<9){index++;showQuestion()}else finishGame()}
 function finishGame(){
-document.getElementById('questionProgress').style.width='100%';state.games++;state.best=Math.max(state.best,score);awardTrophy('first');let xp=score*10+20;if(score===10){xp+=50;awardTrophy('perfect')}if(dailyMode){xp+=30;state.daily=new Date().toISOString().slice(0,10);awardTrophy('daily')}awardXP(xp);unlockCards();save();
-document.getElementById('questionCard').innerHTML=`<div class="result"><div class="big reward">${score===10?'🏆':'⚽'}</div><div class="eyebrow">ROUND COMPLETE</div><h2>${score===10?'PERFECT ROUND!':score>=7?'Great Performance!':score>=4?'Good Effort!':'Keep Practising!'}</h2><p>You scored <b>${score}/10</b> and earned <b>+${xp} XP</b>.</p><p>${score===10?'You unlocked the Perfect Round trophy and bonus XP!':'Every match makes you better. Try again to beat your best.'}</p><button onclick="goHome()">Back to Arena</button> <button class="secondary" onclick="startGame('${kind}')">Play Again</button><p><button class="secondary" onclick="shareChallenge()">Share Your Score</button></p></div>`;
+document.getElementById('questionProgress').style.width='100%';
+state.games++;state.best=Math.max(state.best,score);awardTrophy('first');
+let xp=score*10+20;
+if(score===10){xp+=50;awardTrophy('perfect')}
+if(dailyMode){xp+=30;state.daily=new Date().toISOString().slice(0,10);awardTrophy('daily')}
+awardXP(xp);unlockCards();save();
+document.getElementById('questionCard').style.display='none';
+const resultPanel=document.getElementById('resultPanel');
+resultPanel.style.display='block';
+resultPanel.innerHTML=`<div class="result"><div class="big reward">${score===10?'🏆':'⚽'}</div><div class="eyebrow">ROUND COMPLETE</div><h2>${score===10?'PERFECT ROUND!':score>=7?'Great Performance!':score>=4?'Good Effort!':'Keep Practising!'}</h2><p>You scored <b>${score}/10</b> and earned <b>+${xp} XP</b>.</p><p>${score===10?'You unlocked the Perfect Round trophy and bonus XP!':'Every match makes you better. Try again to beat your best.'}</p><button onclick="goHome()">Back to Arena</button> <button class="secondary" onclick="startGame('${kind}')">Play Again</button><p><button class="secondary" onclick="shareChallenge()">Share Your Score</button></p></div>`;
 if(score===10)setTimeout(()=>celebrate('PERFECT ROUND!','10 out of 10! Stadium lights are yours. +'+xp+' XP earned.'),450);
 }
 function celebrate(title,msg){document.getElementById('celebrateTitle').textContent=title;document.getElementById('celebrateText').textContent=msg;document.getElementById('celebration').style.display='flex'}
 function closeCelebration(){document.getElementById('celebration').style.display='none'}
-function goHome(){document.getElementById('celebration').style.display='none';document.getElementById('gameView').style.display='none';document.getElementById('homeView').style.display='block';renderHome();window.scrollTo(0,0)}
+function goHome(){document.getElementById('celebration').style.display='none';document.getElementById('resultPanel').style.display='none';document.getElementById('questionCard').style.display='block';document.getElementById('gameView').style.display='none';document.getElementById('homeView').style.display='block';renderHome();window.scrollTo(0,0)}
 function shareChallenge(){let msg='I scored '+(score||state.best)+'/10 at Football Challenge Arena! Can you beat me? '+location.href; if(navigator.share){navigator.share({title:'Football Challenge Arena',text:msg,url:location.href}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(msg).then(()=>toast('Challenge copied! Share it with a friend.')).catch(()=>toast(msg))}else toast(msg)}
 renderHome();
 </script>
