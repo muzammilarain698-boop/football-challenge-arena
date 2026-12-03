@@ -216,7 +216,7 @@ function showBattle(){
  $("gameTitle").textContent="🐐 The GOAT Debate";$("progress").textContent="MAKE YOUR PICK";$("progressFill").style.width="100%";
  $("visualClue").style.display="block";$("visualClue").textContent="🐐  ⚔️  🐐";
  $("question").textContent="One question. Two legends. Who is your favourite?";
- $("answers").innerHTML='<button onclick="vote(\\'Lionel Messi\\')">🇦🇷 Lionel Messi</button><button onclick="vote(\\'Cristiano Ronaldo\\')">🇵🇹 Cristiano Ronaldo</button>';
+$("answers").innerHTML=`<button onclick="vote('Lionel Messi')">🇦🇷 Lionel Messi</button><button onclick="vote('Cristiano Ronaldo')">🇵🇹 Cristiano Ronaldo</button>`;
  $("feedback").textContent="";$("score").textContent="There is no wrong pick — it is your choice!";
 }
 function vote(choice){
