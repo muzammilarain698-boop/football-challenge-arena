@@ -4,149 +4,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football Challenge Arena</title>
-<meta name="description" content="Play free football quizzes and challenges. Test your football knowledge!">
+<meta name="description" content="Enter Football Challenge Arena. Play fun football quizzes, guess legendary players and test your football knowledge for free.">
+<title>Football Challenge Arena | Play Football Games</title>
 <style>
+:root{--lime:#c5ff4a;--green:#20d58a;--bg:#06140f;--panel:#10271e;--muted:#a8c3b4}
 *{box-sizing:border-box}
-body{margin:0;background:#071b16;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#075b38,#071b16)}
-h1{font-size:32px;margin:8px}
-header p{color:#c6e8d5}
-main{max-width:850px;margin:auto;padding:20px}
-h2{text-align:center}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:#102d24;padding:20px;border-radius:15px;border:1px solid #28523e}
-.card h3{margin-top:0}
-button{background:#21c477;color:#062116;border:0;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer;margin:5px}
-button:hover{background:#73e9ad}
-.option{display:block;width:100%;text-align:left;background:#214637;color:white}
-#game{display:none;margin-top:20px;background:#102d24;padding:22px;border-radius:15px}
-#question{font-size:20px;line-height:1.5}
-#feedback{color:#73e9ad;min-height:25px}
-footer{text-align:center;padding:25px;color:#a6c5b6}
+body{margin:0;background:var(--bg);color:#f5fff8;font-family:Arial,sans-serif;min-height:100vh}
+button{cursor:pointer;font-weight:900;border:0;border-radius:12px;padding:13px 19px;background:linear-gradient(110deg,var(--lime),#62e9a0);color:#092016;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+.hero{position:relative;text-align:center;overflow:hidden;padding:55px 18px 48px;background:radial-gradient(ellipse at center top,#145b3c,#071c14 72%);border-bottom:1px solid #244c38}
+.hero:before{content:"";position:absolute;width:350px;height:350px;border:1px solid #ffffff12;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-30%);box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff05}
+.hero>*{position:relative}
+.brand{color:var(--lime);font-size:12px;letter-spacing:4px;font-weight:900}
+.hero h1{font-size:clamp(37px,7vw,68px);line-height:1.02;letter-spacing:-2px;margin:23px 0 15px}
+.hero h1 span{color:var(--lime)}
+.hero p{color:#c5dfd0;line-height:1.6;max-width:560px;margin:0 auto 22px}
+.pills{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.pills span{background:#ffffff12;border:1px solid #ffffff20;padding:9px 13px;border-radius:30px;font-size:11px;font-weight:bold}
+main{max-width:1050px;margin:auto;padding:35px 18px 60px}
+.kicker{text-align:center;color:var(--lime);font-size:11px;letter-spacing:3px;font-weight:900}
+h2{text-align:center;font-size:clamp(25px,4vw,34px);margin:9px 0 26px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#173b2b,#0d2119);border:1px solid #ffffff16;border-radius:20px;padding:23px;transition:.25s;box-shadow:0 12px 30px #0003}
+.card:hover{transform:translateY(-6px);border-color:#c5ff4a80;box-shadow:0 18px 35px #0005}
+.card:after{content:"";position:absolute;width:120px;height:120px;border:1px solid #c5ff4a18;border-radius:50%;right:-45px;top:-45px;box-shadow:0 0 0 18px #c5ff4a08}
+.game-icon{height:65px;width:65px;display:grid;place-items:center;border-radius:18px;background:#c5ff4a18;border:1px solid #c5ff4a30;font-size:34px;margin-bottom:17px}
+.card h3{font-size:20px;margin:0 0 9px}
+.card p{font-size:14px;color:var(--muted);line-height:1.55;min-height:44px}
+.card button{margin-top:8px}
+.tag{display:inline-block;color:var(--lime);font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:9px}
+#game{display:none;max-width:760px;margin:28px auto 0;padding:clamp(20px,5vw,35px);background:linear-gradient(145deg,#153a29,#0c2118);border:1px solid #c5ff4a50;border-radius:23px;box-shadow:0 20px 55px #0006}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#progress{font-size:12px;font-weight:900;color:var(--lime);background:#c5ff4a15;padding:9px 13px;border-radius:30px}
+#score{font-size:13px;font-weight:bold;color:#e3f6e9}
+.bar{height:8px;background:#ffffff16;border-radius:20px;overflow:hidden;margin:17px 0 24px}
+#barFill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));transition:width .3s}
+#gameTitle{text-align:center;font-size:25px;margin:8px 0 17px}
+#question{text-align:center;font-size:clamp(21px,4vw,29px);line-height:1.4;font-weight:900;margin:18px 0 22px}
+#visual{text-align:center;font-size:60px;margin:10px 0}
+#answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#answers button{background:#214b37;color:white;border:1px solid #ffffff20;box-shadow:none;min-height:54px}
+#answers button:hover{background:#286445;border-color:var(--lime)}
+#answers button.correct{background:#155f3e;border-color:#5effa4;color:#fff}
+#answers button.wrong{background:#662d30;border-color:#ff7777;color:white}
+#feedback{text-align:center;min-height:26px;color:var(--lime);font-weight:900;margin:19px 0 5px}
+.actions{text-align:center;margin-top:17px}
+.actions button{margin:5px}
+.secondary{background:#ffffff16;color:white;border:1px solid #ffffff25}
+.result{text-align:center;padding:15px}
+.result .trophy{font-size:70px}
+.result h3{font-size:29px;margin:12px}
+.result .big-score{font-size:48px;color:var(--lime);font-weight:900;margin:12px}
+.result p{color:#c1d9ca;line-height:1.6}
+footer{text-align:center;color:#91b2a1;border-top:1px solid #ffffff12;padding:25px;font-size:13px}
+@media(max-width:520px){.hero{padding:43px 15px}.games{gap:10px}.card{padding:15px;border-radius:16px}.game-icon{height:51px;width:51px;font-size:27px}.card h3{font-size:16px}.card p{font-size:12px;min-height:60px}.card button{padding:10px 12px;font-size:11px}#answers{grid-template-columns:1fr}main{padding:28px 13px 45px}}
 </style>
 </head>
 <body>
-<header>
-<div>⚽ FOOTBALL CHALLENGE ARENA</div>
-<h1>Can You Beat The Challenge?</h1>
-<p>Play. Guess. Test Your Football Knowledge!</p>
+<header class="hero">
+ <div class="brand">⚽ FOOTBALL CHALLENGE ARENA</div>
+ <h1>ENTER THE <span>ARENA.</span><br>OWN THE GAME.</h1>
+ <p>Think you know football? Guess legendary players, test your football IQ and challenge your friends!</p>
+ <div class="pills">
+  <span>⚡ QUICK CHALLENGES</span>
+  <span>🏆 EARN POINTS</span>
+  <span>🌍 FOOTBALL FANS</span>
+ </div>
 </header>
+
 <main>
-<h2>🔥 Choose Your Game</h2>
-<div class="games">
-<div class="card">
-<h3>🕵️ Guess The Player</h3>
-<p>Can you identify the football star from the clues?</p>
-<button onclick="start('player')">PLAY NOW</button>
-</div>
-<div class="card">
-<h3>🧠 Football IQ Quiz</h3>
-<p>Test your knowledge of football rules and history.</p>
-<button onclick="start('quiz')">PLAY NOW</button>
-</div>
-<div class="card">
-<h3>🐐 Messi vs Ronaldo</h3>
-<p>Choose your favourite football legend!</p>
-<button onclick="start('battle')">PLAY NOW</button>
-</div>
-<div class="card">
-<h3>🏟️ Guess The Club</h3>
-<p>Identify famous clubs from their clues.</p>
-<button onclick="start('club')">PLAY NOW</button>
-</div>
-</div>
-<section id="game">
-<h2 id="gameTitle">Challenge</h2>
-<p id="progress"></p>
-<div id="question"></div>
-<div id="answers"></div>
-<p id="feedback"></p>
-<p id="score"></p>
-<button onclick="back()">Back to Games</button>
-</section>
+ <div class="kicker">PICK YOUR CHALLENGE</div>
+ <h2>Which game will you master?</h2>
+
+ <section class="games" id="games">
+  <article class="card">
+   <div class="game-icon">🕵️</div>
+   <div class="tag">MYSTERY CHALLENGE</div>
+   <h3>Guess The Player</h3>
+   <p>Read the clues and identify the football superstar. Can you guess them all?</p>
+   <button onclick="start('player')">PLAY NOW →</button>
+  </article>
+  <article class="card">
+   <div class="game-icon">🧠</div>
+   <div class="tag">TEST YOUR KNOWLEDGE</div>
+   <h3>Football IQ Quiz</h3>
+   <p>Put your football knowledge to the test. Only real fans get a perfect score!</p>
+   <button onclick="start('quiz')">PLAY NOW →</button>
+  </article>
+  <article class="card">
+   <div class="game-icon">🐐</div>
+   <div class="tag">THE BIG DEBATE</div>
+   <h3>Messi vs Ronaldo</h3>
+   <p>Choose your favourite legend and show the world which side you support.</p>
+   <button onclick="start('battle')">CAST YOUR VOTE →</button>
+  </article>
+  <article class="card">
+   <div class="game-icon">🏟️</div>
+   <div class="tag">CLUB CHALLENGE</div>
+   <h3>Guess The Club</h3>
+   <p>Recognize famous football clubs from stadiums and interesting clues.</p>
+   <button onclick="start('club')">PLAY NOW →</button>
+  </article>
+ </section>
+
+ <section id="game">
+  <div class="game-top">
+   <span id="progress">QUESTION 1</span>
+   <span id="score">⭐ 0 POINTS</span>
+  </div>
+  <div class="bar"><div id="barFill"></div></div>
+  <h2 id="gameTitle">Challenge</h2>
+  <div id="visual">⚽</div>
+  <div id="question"></div>
+  <div id="answers"></div>
+  <div id="feedback"></div>
+  <div class="actions">
+   <button class="secondary" onclick="back()">← ALL GAMES</button>
+  </div>
+ </section>
 </main>
-<footer>Football Challenge Arena • Free Football Games</footer>
+
+<footer>⚽ Football Challenge Arena · Play fair. Play for fun.</footer>
+
 <script>
 const data={
-player:[
-["I am from Argentina. I won the FIFA World Cup in 2022.","Lionel Messi",["Lionel Messi","Cristiano Ronaldo","Neymar","Mbappe"]],
-["I am Portuguese and famous for my incredible goal-scoring career.","Cristiano Ronaldo",["Neymar","Cristiano Ronaldo","Messi","Salah"]],
-["I am Brazilian and famous for my skills and dribbling.","Neymar",["Haaland","Neymar","Kane","Modric"]]
-],
-quiz:[
-["How many players does one football team have on the pitch at the start?","11",["9","10","11","12"]],
-["Which country won the 2022 FIFA World Cup?","Argentina",["France","Brazil","Argentina","Germany"]],
-["What is the standard length of a football match, excluding added time?","90 minutes",["60 minutes","80 minutes","90 minutes","100 minutes"]],
-["What colour card means a player is sent off?","Red",["Yellow","Blue","Red","Green"]],
-["Which body governs international football?","FIFA",["UEFA","FIFA","AFC","IOC"]]
-],
-club:[
-["This Spanish club plays at the Santiago Bernabeu.","Real Madrid",["Barcelona","Real Madrid","Atletico Madrid","Sevilla"]],
-["This English club plays at Anfield.","Liverpool",["Chelsea","Arsenal","Liverpool","Everton"]],
-["This Spanish club is famous for its Camp Nou stadium.","Barcelona",["Barcelona","Real Madrid","Valencia","Villarreal"]]
-]
+ player:[
+  ["🇦🇷","I am from Argentina. I won the FIFA World Cup in 2022.","Lionel Messi",["Lionel Messi","Cristiano Ronaldo","Neymar","Kylian Mbappe"]],
+  ["🇵🇹","I am Portuguese and famous for my incredible goal-scoring career.","Cristiano Ronaldo",["Neymar","Cristiano Ronaldo","Lionel Messi","Mohamed Salah"]],
+  ["🇧🇷","I am Brazilian and famous for my skills and dribbling.","Neymar",["Erling Haaland","Neymar","Harry Kane","Luka Modric"]],
+  ["🇫🇷","I am French and won the 2018 FIFA World Cup. I am known for my speed.","Kylian Mbappe",["Kylian Mbappe","Kevin De Bruyne","Salah","Bellingham"]],
+  ["🇳🇴","I am a Norwegian striker known for scoring many goals for Manchester City.","Erling Haaland",["Harry Kane","Erling Haaland","Vinicius Jr","Salah"]]
+ ],
+ quiz:[
+  ["⚽","How many players does one football team have on the pitch at the start?","11",["9","10","11","12"]],
+  ["🏆","Which country won the 2022 FIFA World Cup?","Argentina",["France","Brazil","Argentina","Germany"]],
+  ["⏱️","What is the standard length of a football match, excluding added time?","90 minutes",["60 minutes","80 minutes","90 minutes","100 minutes"]],
+  ["🟥","What colour card means a player is sent off?","Red",["Yellow","Blue","Red","Green"]],
+  ["🌍","Which organization governs international football?","FIFA",["UEFA","FIFA","AFC","IOC"]],
+  ["🥅","What is it called when a player scores three goals in one match?","Hat-trick",["Brace","Hat-trick","Clean sheet","Penalty"]]
+ ],
+ club:[
+  ["🇪🇸","This Spanish club plays at the Santiago Bernabeu.","Real Madrid",["Barcelona","Real Madrid","Atletico Madrid","Sevilla"]],
+  ["🏴","This English club plays at Anfield.","Liverpool",["Chelsea","Arsenal","Liverpool","Everton"]],
+  ["🇪🇸","This Spanish club is famous for its Camp Nou stadium.","Barcelona",["Barcelona","Real Madrid","Valencia","Villarreal"]],
+  ["🏴","This London club plays its home games at Stamford Bridge.","Chelsea",["Arsenal","Chelsea","Tottenham","West Ham"]],
+  ["🇩🇪","This German club plays at the Allianz Arena.","Bayern Munich",["Borussia Dortmund","Bayern Munich","Leipzig","Leverkusen"]]
+ ]
 };
-let questions=[],index=0,points=0,mode="";
+
+let questions=[],index=0,points=0,mode="",answered=false;
+const $=id=>document.getElementById(id);
+
 function start(type){
-mode=type;index=0;points=0;
-document.querySelector(".games").style.display="none";
-document.getElementById("game").style.display="block";
-if(type==="battle"){
-document.getElementById("gameTitle").textContent="🐐 Messi vs Ronaldo";
-document.getElementById("progress").textContent="Who is your favourite?";
-document.getElementById("question").textContent="Choose your football GOAT!";
-document.getElementById("answers").innerHTML='<button onclick="vote(\'Messi\')">Lionel Messi</button><button onclick="vote(\'Ronaldo\')">Cristiano Ronaldo</button>';
-document.getElementById("feedback").textContent="";
-document.getElementById("score").textContent="";
-return;
+ mode=type;index=0;points=0;answered=false;
+ $("games").style.display="none";
+ $("game").style.display="block";
+ $("gameTitle").textContent={player:"🕵️ GUESS THE PLAYER",quiz:"🧠 FOOTBALL IQ QUIZ",club:"🏟️ GUESS THE CLUB",battle:"🐐 MESSI VS RONALDO"}[type];
+ if(type==="battle"){showBattle();return;}
+ questions=data[type].slice().sort(()=>Math.random()-.5);
+ showQuestion();
+ $("game").scrollIntoView({behavior:"smooth",block:"start"});
 }
-questions=data[type].slice().sort(()=>Math.random()-.5);
-document.getElementById("gameTitle").textContent=type==="player"?"🕵️ Guess The Player":type==="club"?"🏟️ Guess The Club":"🧠 Football IQ Quiz";
-showQuestion();
-}
+
 function showQuestion(){
-let q=questions[index];
-document.getElementById("progress").textContent="Question "+(index+1)+" of "+questions.length;
-document.getElementById("question").textContent=q[0];
-document.getElementById("answers").innerHTML=q[2].map(a=>'<button class="option" onclick="answer(this)">'+a+'</button>').join("");
-document.getElementById("feedback").textContent="";
-document.getElementById("score").textContent="Score: "+points;
+ answered=false;
+ const q=questions[index];
+ $("progress").textContent="QUESTION "+(index+1)+" OF "+questions.length;
+ $("score").textContent="⭐ "+points+" POINTS";
+ $("barFill").style.width=(index/questions.length*100)+"%";
+ $("visual").textContent=q[0];
+ $("question").textContent=q[1];
+ $("feedback").textContent="";
+ $("answers").innerHTML="";
+ q[3].slice().sort(()=>Math.random()-.5).forEach(option=>{
+  const b=document.createElement("button");
+  b.textContent=option;
+  b.onclick=()=>answer(b,option);
+  $("answers").appendChild(b);
+ });
 }
-function answer(btn){
-let q=questions[index];
-let all=document.querySelectorAll("#answers button");
-all.forEach(b=>b.disabled=true);
-if(btn.textContent===q[1]){
-points+=10;document.getElementById("feedback").textContent="✅ Correct! +10 points";
-}else{
-document.getElementById("feedback").textContent="❌ Correct answer: "+q[1];
+
+function answer(button,choice){
+ if(answered)return;
+ answered=true;
+ const q=questions[index];
+ document.querySelectorAll("#answers button").forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===q[2])b.classList.add("correct");
+ });
+ if(choice===q[2]){
+  points+=10;
+  $("feedback").textContent="✅ CORRECT! +10 POINTS";
+ }else{
+  button.classList.add("wrong");
+  $("feedback").textContent="❌ Not quite! Answer: "+q[2];
+ }
+ $("score").textContent="⭐ "+points+" POINTS";
+ $("barFill").style.width=((index+1)/questions.length*100)+"%";
+ const next=document.createElement("button");
+ next.textContent=index===questions.length-1?"🏆 SEE MY RESULT":"NEXT QUESTION →";
+ next.onclick=()=>{index++;if(index<questions.length)showQuestion();else finish();};
+ $("answers").appendChild(next);
 }
-document.getElementById("score").textContent="Score: "+points;
-let next=document.createElement("button");
-next.textContent=index===questions.length-1?"See My Result":"Next Question";
-next.onclick=()=>{
-index++;
-if(index<questions.length)showQuestion();
-else finish();
-};
-document.getElementById("answers").appendChild(next);
-}
+
 function finish(){
-document.getElementById("progress").textContent="Challenge completed!";
-document.getElementById("question").textContent="🏆 Your score: "+points+" / "+(questions.length*10);
-document.getElementById("answers").innerHTML='<button onclick="start(\''+mode+'\')">PLAY AGAIN</button>';
-document.getElementById("feedback").textContent="Challenge your friends and beat their score!";
-document.getElementById("score").textContent="";
+ const total=questions.length*10;
+ const bestKey="fcaBest_"+mode;
+ const oldBest=Number(localStorage.getItem(bestKey)||0);
+ const best=Math.max(points,oldBest);
+ localStorage.setItem(bestKey,best);
+ $("progress").textContent="CHALLENGE COMPLETED";
+ $("score").textContent="🏆 BEST: "+best;
+ $("barFill").style.width="100%";
+ $("visual").textContent="";
+ $("question").innerHTML='<div class="result"><div class="trophy">🏆</div><h3>YOU DID IT!</h3><div class="big-score">'+points+' / '+total+'</div><p>'+resultMessage(points,total)+'<br>Your personal best: '+best+' points</p></div>';
+ $("answers").innerHTML="";
+ const again=document.createElement("button");
+ again.textContent="PLAY AGAIN ↻";
+ again.onclick=()=>start(mode);
+ const share=document.createElement("button");
+ share.className="secondary";
+ share.textContent="SHARE MY SCORE ↗";
+ share.onclick=shareScore;
+ $("answers").append(again,share);
+ $("feedback").textContent="";
 }
-function vote(choice){
-document.getElementById("question").textContent="You chose "+choice+"!";
-document.getElementById("answers").innerHTML='<button onclick="back()">Choose Another Game</button>';
-document.getElementById("feedback").textContent="Share your choice with a football fan!";
+
+function resultMessage(score,total){
+ if(score===total)return "PERFECT SCORE! You're a football genius!";
+ if(score>=total*.7)return "Amazing performance! You're a true football fan.";
+ if(score>=total*.4)return "Good effort! Keep training your football brain.";
+ return "Keep practising. Your next challenge awaits!";
+}
+
+function showBattle(){
+ $("progress").textContent="THE BIG FOOTBALL DEBATE";
+ $("score").textContent="PICK YOUR GOAT";
+ $("barFill").style.width="100%";
+ $("visual").textContent="🐐";
+ $("question").textContent="Who is your favourite football legend?";
+ $("feedback").textContent="There is no wrong answer. It's your choice!";
+ $("answers").innerHTML="";
+ [["🇦🇷","Lionel Messi"],["🇵🇹","Cristiano Ronaldo"]].forEach(([flag,name])=>{
+  const b=document.createElement("button");
+  b.textContent=flag+" "+name;
+  b.onclick=()=>{
+   $("visual").textContent="🏆";
+   $("question").textContent="You chose "+name+"!";
+   $("feedback").textContent="Great choice! Share your GOAT pick with your friends.";
+   $("answers").innerHTML="";
+   const s=document.createElement("button");
+   s.textContent="SHARE MY VOTE ↗";
+   s.onclick=()=>shareText("My Football GOAT is "+name+"! Who is yours? ⚽");
+   const backBtn=document.createElement("button");
+   backBtn.className="secondary";
+   backBtn.textContent="BACK TO GAMES";
+   backBtn.onclick=back;
+   $("answers").append(s,backBtn);
+  };
+  $("answers").appendChild(b);
+ });
+}
+
+function shareText(text){
+ if(navigator.share){
+  navigator.share({title:"Football Challenge Arena",text:text,url:location.href}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(text+" "+location.href).then(()=>alert("Copied! Share it with your friends."));
+ }else{
+  prompt("Copy your result:",text+" "+location.href);
+ }
+}
+function shareScore(){
+ shareText("I scored "+points+" points in Football Challenge Arena! Can you beat my score? ⚽🏆");
 }
 function back(){
-document.getElementById("game").style.display="none";
-document.querySelector(".games").style.display="grid";
+ $("game").style.display="none";
+ $("games").style.display="grid";
+ $("games").scrollIntoView({behavior:"smooth",block:"start"});
 }
 </script>
 </body>
